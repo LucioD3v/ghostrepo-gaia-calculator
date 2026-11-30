@@ -71,7 +71,7 @@ cd ghostrepo-gaia-calculator
 GHOSTREPO_DIR=../GhostRepo npm run verify:reproducible
 ```
 
-The script runs the CLI on `legacy/` and requires `resurrected/` and the report to match byte for byte (ignoring the timestamp). CI does the same on every push, with GhostRepo pinned to a fixed commit.
+The script runs the CLI on `legacy/` and requires `resurrected/` and the report to match byte for byte (ignoring the timestamp, target and repository name, which depend on where it runs). CI does the same on every push, with GhostRepo pinned to a fixed commit.
 
 You can also try it without installing anything: paste `https://github.com/LucioD3v/ghostrepo-gaia-calculator/tree/main/legacy` into the [GhostRepo web app](https://luciod3v.github.io/GhostRepo/).
 

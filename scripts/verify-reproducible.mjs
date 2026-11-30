@@ -1,6 +1,7 @@
 // Re-runs the GhostRepo CLI on legacy/ and requires resurrected/ and
 // resurrection-report.json to match what it produces, byte for byte (the report
-// is compared without its timestamp and target, which depend on the run).
+// is compared without 	imestamp, 	arget and epository: they depend on where and
+// when the CLI runs (the folder name, the path), not on what it does to the code).
 //
 //   GHOSTREPO_DIR=../GhostRepo node scripts/verify-reproducible.mjs
 //
@@ -54,13 +55,13 @@ for (const rel of mine.filter((f) => theirs.includes(f))) {
 }
 
 const strip = (r) => {
-  const { timestamp, target, ...rest } = r;
+  const { timestamp, target, repository, ...rest } = r;
   return rest;
 };
 const committed = JSON.parse(fs.readFileSync(path.join(root, 'resurrection-report.json'), 'utf8'));
 const fresh = JSON.parse(fs.readFileSync(path.join(work, 'resurrection-report.json'), 'utf8'));
 if (JSON.stringify(strip(committed)) !== JSON.stringify(strip(fresh))) {
-  problems.push('resurrection-report.json differs from the fresh report (ignoring timestamp and target)');
+  problems.push('resurrection-report.json differs from the fresh report (ignoring timestamp, target and repository)');
 }
 
 fs.rmSync(work, { recursive: true, force: true });
