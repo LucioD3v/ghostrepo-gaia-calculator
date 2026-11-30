@@ -1,53 +1,36 @@
-# Provenance & Attribution
-
-This repository contains a **resurrected and modernized** version of the Calculator
-app that originally shipped with Mozilla's Firefox OS (Gaia).
+# Provenance and attribution
 
 ## Original source
 
 | | |
 |---|---|
-| **Upstream project** | [`mozilla-b2g/gaia`](https://github.com/mozilla-b2g/gaia) (Gaia — the HTML5 UI of Firefox OS / Boot 2 Gecko) |
-| **License (at recovered commit)** | Apache License 2.0 (Copyright 2012, Mozilla Foundation) |
+| **Upstream project** | [`mozilla-b2g/gaia`](https://github.com/mozilla-b2g/gaia), the HTML5 interface of Firefox OS (Boot 2 Gecko). The repository is archived (read-only) on GitHub. |
 | **Original path** | `apps/calculator/` |
-| **Recovered from commit** | [`7378e497d0`](https://github.com/mozilla-b2g/gaia/commit/7378e497d0) (2012-12-26) — the last commit where the calculator still existed |
-| **Deleted by** | commit `53dd83d7` (2012-12-27), *"Bug 822565 - Remove the calculator app"* |
-| **Upstream status** | Repository **archived (read-only)** by Mozilla on 2021-11-03 |
+| **Recovered from** | [`7378e497d0`](https://github.com/mozilla-b2g/gaia/commit/7378e497d0) (2012-12-26), the parent of the removal commit |
+| **Removed by** | [`53dd83d7`](https://github.com/mozilla-b2g/gaia/commit/53dd83d7) (2012-12-27), *"Bug 822565 - Remove the calculator app"*, which deleted the 13 files of `apps/calculator/` |
+| **License** | Apache License 2.0, Copyright 2012, Mozilla Foundation (the `LICENCE` file of Gaia at the recovered commit) |
 
-The unmodified original files are preserved in [`legacy/`](legacy/) so the
-before/after of the resurrection can be audited line by line.
+`legacy/` holds the 13 recovered files, unmodified, so every change can be audited line by line.
 
 ## License
 
-At the recovered commit (`7378e497d0`, 2012), the Gaia repository's license file
-(`LICENCE`) declared the **Apache License 2.0** (Copyright 2012, Mozilla Foundation).
-That exact license text is preserved here as [`LICENSE`](LICENSE), and this
-resurrection is distributed under the same terms.
+The full Apache License 2.0 text is in [`LICENSE`](LICENSE). The upstream copyright notice is kept in [`NOTICE`](NOTICE). This repository is a derivative work and is distributed under the same license. Credit for the calculator belongs to the Gaia team and Mozilla. GhostRepo did not write its logic.
 
-> This project is a derivative work. All credit for the original calculator
-> logic belongs to **The Gaia Team / Mozilla**. GhostRepo modernized the code;
-> it did not author the original business logic.
+## What was changed, and by what
 
-## What GhostRepo changed
+`resurrected/` was produced by the GhostRepo `resurrect` CLI from `legacy/`, with no manual edits. The CLI changed 58 lines in 2 files:
 
-The resurrection was performed by the GhostRepo pipeline. Changes are limited to
-modernization and safety — **the business logic (how the calculator computes) was
-preserved verbatim** and verified against the original's own 20 test formulas.
+- 28 `var` declarations became `const` or `let`, each one only where the engine proved scoping is unchanged.
+- 1 `innerHTML` assignment of a plain-text literal became `textContent`.
 
-### Phase 2 — Exorcism (security / dead APIs)
-- `display.innerHTML = value` → `display.textContent = value` (removes an XSS vector)
-- `style.MozTransform` (dead vendor-prefixed API) → `style.transform` (standard)
-- `mousedown` / `mouseup` → `pointerdown` / `pointerup` (modern input events)
+Everything else was left as it was, and each site is listed with its line and reason in [`resurrection-report.json`](resurrection-report.json).
 
-### Phase 3 — Transmutation (legacy → modern)
-- Global object `var Calculator = {...}` → `class Calculator` + ES module
-- `function Parser() { ... }; Parser.prototype = {...}` → `class Parser` + ES module
-- `var` → `const` / `let`
-- Loose equality (`==` / `!=`) → strict equality (`===` / `!==`)
-- `throw ({ ... })` (object literal) → `throw new Error(...)`
-- `setTimeout(fn, ms, self)` → arrow functions with lexical `this`
+Business logic is untouched. `npm test` compares `legacy/` and `resurrected/` (the 20 formulas of the original self-test, 30 more formulas, 300 key sequences) and requires identical results.
 
-### Verification
-- The original built-in self-test (20 formulas) was converted into an automated
-  test suite under [`test/`](test/) and run with Node's test runner.
-- **Result: 20/20 pass** — same inputs, same outputs as the 2012 original.
+## History
+
+An earlier version of this repository held a `src/` folder, a broader modernization that goes beyond what GhostRepo does today, with a README that described a different, agent-based pipeline. The current GhostRepo does not do that, and that `src/` cannot be reproduced from it, so it was removed to keep this repository honest and checkable. It is still available in the git history, at commit `2e5bfbe`.
+
+## How to reproduce
+
+See "Reproduce the resurrection" in the [README](README.md). CI repeats it on every push against a pinned GhostRepo commit.

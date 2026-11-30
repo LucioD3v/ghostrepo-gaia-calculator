@@ -1,0 +1,12 @@
+GhostRepo Gaia Calculator showcase
+
+The files under legacy/ are the Calculator app of Mozilla's Gaia (Firefox OS),
+recovered unmodified from mozilla-b2g/gaia at commit 7378e497d0 (2012-12-26).
+That software is licensed under the Apache License, Version 2.0, with the notice:
+
+    Copyright 2012, Mozilla Foundation
+
+The files under resurrected/ are derived from them. They were produced
+automatically by the GhostRepo resurrect CLI, which changed only the lines listed
+in resurrection-report.json (var to const/let, and one innerHTML to textContent).
+See PROVENANCE.md for how to reproduce them.

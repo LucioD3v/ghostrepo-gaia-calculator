@@ -1,23 +1,191 @@
 {
   "project": "GhostRepo",
   "repository": "ghostrepo-gaia-calculator",
-  "status": "RESURRECTED",
-  "timestamp": "2026-11-03T20:49:01Z",
   "scope": "javascript-web-legacy",
+  "status": "RESURRECTED",
+  "timestamp": "2026-11-30T07:10:57.146Z",
+  "target": {
+    "url": "https://github.com/LucioD3v/ghostrepo-gaia-calculator",
+    "path": "legacy"
+  },
   "metrics": {
-    "lines_modernized": 1039,
-    "legacy_patterns_removed": 63,
+    "files_scanned": 5,
+    "files_transformed": 2,
+    "files_skipped": 2,
+    "lines_changed": 58,
+    "legacy_patterns_removed": 29,
     "breakdown": {
-      "var_to_const_let": 55,
+      "var_to_const_let": 28,
+      "loose_equality": 0,
       "insecure_innerHTML": 1,
-      "dead_MozTransform": 0,
-      "loose_equality": 7
-    },
-    "tests": {
-      "status": "passed",
-      "passed": 20,
-      "total": 20
+      "dead_vendor_api": 0,
+      "es5_prototype": 0
     }
   },
-  "agent_signature": "Kiro Multi-Agent Orchestrator"
+  "files": [
+    {
+      "path": "js/calculator.js",
+      "before": {
+        "var": 28,
+        "loose_equality": 5,
+        "innerHTML": 2,
+        "vendor_api": 1,
+        "es5_prototype": 0
+      },
+      "after": {
+        "var": 2,
+        "loose_equality": 5,
+        "innerHTML": 1,
+        "vendor_api": 1,
+        "es5_prototype": 0
+      },
+      "transforms_applied": [
+        "var_to_const_let",
+        "insecure_innerHTML"
+      ],
+      "skipped": [
+        {
+          "transform": "insecure_innerHTML",
+          "reason": "dynamic-value-needs-review",
+          "line": 23
+        },
+        {
+          "transform": "loose_equality",
+          "reason": "operand-types-unknown",
+          "line": 33
+        },
+        {
+          "transform": "loose_equality",
+          "reason": "operand-types-unknown",
+          "line": 56
+        },
+        {
+          "transform": "loose_equality",
+          "reason": "operand-types-unknown",
+          "line": 58
+        },
+        {
+          "transform": "loose_equality",
+          "reason": "nullish-idiom",
+          "line": 67
+        },
+        {
+          "transform": "loose_equality",
+          "reason": "operand-types-unknown",
+          "line": 69
+        },
+        {
+          "transform": "var_to_const_let",
+          "reason": "global-scope",
+          "line": 3
+        },
+        {
+          "transform": "var_to_const_let",
+          "reason": "switch-case",
+          "line": 250
+        }
+      ]
+    },
+    {
+      "path": "js/parser.js",
+      "before": {
+        "var": 3,
+        "loose_equality": 6,
+        "innerHTML": 0,
+        "vendor_api": 0,
+        "es5_prototype": 0
+      },
+      "after": {
+        "var": 1,
+        "loose_equality": 6,
+        "innerHTML": 0,
+        "vendor_api": 0,
+        "es5_prototype": 0
+      },
+      "transforms_applied": [
+        "var_to_const_let"
+      ],
+      "skipped": [
+        {
+          "transform": "loose_equality",
+          "reason": "operand-types-unknown",
+          "line": 34
+        },
+        {
+          "transform": "loose_equality",
+          "reason": "operand-types-unknown",
+          "line": 41
+        },
+        {
+          "transform": "loose_equality",
+          "reason": "operand-types-unknown",
+          "line": 53
+        },
+        {
+          "transform": "loose_equality",
+          "reason": "operand-types-unknown",
+          "line": 56
+        },
+        {
+          "transform": "loose_equality",
+          "reason": "operand-types-unknown",
+          "line": 94
+        },
+        {
+          "transform": "loose_equality",
+          "reason": "operand-types-unknown",
+          "line": 121
+        },
+        {
+          "transform": "var_to_const_let",
+          "reason": "for-loop-init",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "path": "test/integration/atoms/hold.js",
+      "before": {
+        "var": 0,
+        "loose_equality": 0,
+        "innerHTML": 0,
+        "vendor_api": 0,
+        "es5_prototype": 0
+      },
+      "after": {
+        "var": 0,
+        "loose_equality": 0,
+        "innerHTML": 0,
+        "vendor_api": 0,
+        "es5_prototype": 0
+      },
+      "transforms_applied": [],
+      "skipped": []
+    },
+    {
+      "path": "test/integration/calculator_integration.js",
+      "before": null,
+      "after": null,
+      "transforms_applied": [],
+      "skipped": [
+        {
+          "transform": "parse",
+          "reason": "Unexpected reserved word 'yield'. (57:8)"
+        }
+      ]
+    },
+    {
+      "path": "test/integration/calculator_test.js",
+      "before": null,
+      "after": null,
+      "transforms_applied": [],
+      "skipped": [
+        {
+          "transform": "parse",
+          "reason": "Unexpected reserved word 'yield'. (11:4)"
+        }
+      ]
+    }
+  ],
+  "agent_signature": "GhostRepo resurrect CLI"
 }
