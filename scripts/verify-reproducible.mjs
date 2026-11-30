@@ -1,7 +1,8 @@
 // Re-runs the GhostRepo CLI on legacy/ and requires resurrected/ and
 // resurrection-report.json to match what it produces, byte for byte (the report
-// is compared without 	imestamp, 	arget and epository: they depend on where and
-// when the CLI runs (the folder name, the path), not on what it does to the code).
+// is compared without its timestamp, target and repository fields: they depend on
+// where and when the CLI runs (the folder name, the path), not on what it does to
+// the code).
 //
 //   GHOSTREPO_DIR=../GhostRepo node scripts/verify-reproducible.mjs
 //
