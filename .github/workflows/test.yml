@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  behavior:
+    name: behavior and report tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  reproducible:
+    name: resurrected/ is what the GhostRepo CLI produces
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Pinned so the check does not change under us. To move to a newer GhostRepo,
+      # change the ref, run the CLI again, and commit the new resurrected/ and report.
+      - uses: actions/checkout@v4
+        with:
+          repository: LucioD3v/GhostRepo
+          ref: 8b58c118fa88515d08e175552f82e6a5d3d69ab6
+          path: .ghostrepo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: .ghostrepo
+      - run: node scripts/verify-reproducible.mjs
+        env:
+          GHOSTREPO_DIR: .ghostrepo
